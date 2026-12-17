@@ -33,9 +33,8 @@
   --yasb-accent: #4cc2ff;
   --yasb-accent-hover: #40ace2;
   --yasb-accent-fg: #000000;
-  --icons-font: "Segoe Fluent Icons";
-  --icons-font-fallback: "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo";
-  --system-font: "Segoe UI Variable", "Segoe UI";
+  --icons-font: "JetBrainsMono NFM";
+  --system-font: "JetBrainsMono Nerd Font Mono", "Microsoft YaHei UI";
 }
 
 /* Global Defaults */
@@ -158,7 +157,6 @@
 .widget .label {
   color: var(--yasb-fg);
   font-weight: 600;
-  padding-bottom: 2px;
 }
 /* Home Menu */
 .home-widget:hover {
@@ -542,7 +540,9 @@
 .cpu-widget:hover {
   background-color: var(--yasb-white-alpha-08);
 }
-.cpu-widget .icon {
+.language-widget .icon,
+.cpu-widget .icon,
+.memory-widget .icon {
   padding-right: 4px;
 }
 .cpu-popup {
@@ -616,9 +616,6 @@
 /* Memory */
 .memory-widget:hover {
   background-color: var(--yasb-white-alpha-08);
-}
-.memory-widget .icon {
-  padding-right: 4px;
 }
 .memory-popup {
   background-color: var(--yasb-popup-bg);
@@ -759,7 +756,7 @@
   color: #9498a8;
   padding: 0 4px;
   margin: 0;
-  font-family: "Segoe Fluent Icons";
+  font-family: var(--icons-font);
   font-weight: 400;
 }
 .media-widget .btn:hover {
@@ -813,7 +810,7 @@
   margin-top: 10px;
 }
 .media-menu .btn {
-  font-family: "Segoe Fluent Icons";
+  font-family: var(--icons-font);
   font-size: 14px;
   font-weight: 400;
   margin: 10px 2px 0px 2px;

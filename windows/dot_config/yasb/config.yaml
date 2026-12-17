@@ -5,7 +5,7 @@
 watch_stylesheet: true
 watch_config: true
 debug: false
-update_check: true
+update_check: false
 bars:
   primary-bar:
     enabled: true
@@ -45,6 +45,7 @@ bars:
         - cpu
         - memory
         - volume
+        - language
         - systray
         - notifications
         - home
@@ -52,7 +53,7 @@ widgets:
   home:
     type: yasb.home.HomeWidget
     options:
-      label: "<span>\uE8A9</span>"
+      label: "<span>\uF015</span>"
       menu_list:
         - title: User Home
           path: "~"
@@ -89,6 +90,12 @@ widgets:
         on_left: toggle_calendar
         on_middle: toggle_label
         on_right: context_menu
+  language:
+    type: yasb.language.LanguageWidget
+    options:
+      label: "<span>\uF11C</span>{lang[language_code]}"
+      label_alt: "<span>\uF11C</span>{lang[layout_name]}"
+      update_interval: 1
   volume:
     type: yasb.volume.VolumeWidget
     options:
@@ -96,11 +103,11 @@ widgets:
       label_alt: <span>{icon}</span>{level}
       tooltip: true
       icons:
-        muted: "\uE74F"
-        "10": "\uE992"
-        "30": "\uE993"
-        "60": "\uE994"
-        "100": "\uE995"
+        muted: "\uDB81\uDF5F"
+        "10": "\uDB81\uDD7F"
+        "30": "\uDB81\uDD7F"
+        "60": "\uDB81\uDD80"
+        "100": "\uDB81\uDD7E"
       callbacks:
         on_left: toggle_volume_menu
         on_right: toggle_mute
@@ -116,12 +123,12 @@ widgets:
         show_app_icons: true
         show_apps_expanded: false
         app_icons:
-          toggle_down: "\uE972"
-          toggle_up: "\uE971"
+          toggle_down: "\uF078"
+          toggle_up: "\uF077"
   notifications:
     type: yasb.notifications.NotificationsWidget
     options:
-      label: "<span>\uF2A5</span>"
+      label: "<span>\uF0F3</span>"
       label_alt: "{count} notifications"
       hide_empty: true
       tooltip: false
@@ -132,7 +139,7 @@ widgets:
   power_menu:
     type: yasb.power_menu.PowerMenuWidget
     options:
-      label: "<span>\uE712</span>"
+      label: "<span>\uF141</span>"
       uptime: true
       show_user: true
       menu_style: popup
@@ -174,7 +181,7 @@ widgets:
   cpu:
     type: yasb.cpu.CpuWidget
     options:
-      label: "<span>\uE950</span> {info[percent][total]}%"
+      label: "<span>\uF2DB</span>{info[percent][total]}%"
       label_alt: "{info[freq][current]} MHz"
       update_interval: 2000
       hide_decimal: true
@@ -191,8 +198,8 @@ widgets:
   memory:
     type: yasb.memory.MemoryWidget
     options:
-      label: "<span>\uE9D9</span> {virtual_mem_free}"
-      label_alt: "<span>\uEFC5</span> VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%"
+      label: "<span>\uDB80\uDF5B</span>{virtual_mem_free}"
+      label_alt: "<span>\uF0A0</span>VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%"
       update_interval: 5000
       hide_decimal: true
       callbacks:
@@ -220,8 +227,8 @@ widgets:
     type: yasb.systray.SystrayWidget
     options:
       class_name: systray
-      label_collapsed: "\uE972"
-      label_expanded: "\uE971"
+      label_collapsed: "\uF078"
+      label_expanded: "\uF077"
       label_position: right
       pin_click_modifier: ctrl
       show_unpinned: false
@@ -262,10 +269,10 @@ widgets:
       thumbnail_padding: 10
       thumbnail_edge_fade: true
       icons:
-        prev_track: "\uE892"
-        next_track: "\uE893"
-        play: "\uE768"
-        pause: "\uE769"
+        prev_track: "\uF048"
+        next_track: "\uF051"
+        play: "\uF04B"
+        pause: "\uF04C"
       media_menu:
         blur: true
         round_corners: true
