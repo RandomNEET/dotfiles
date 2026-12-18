@@ -19,6 +19,7 @@
     { "Name": "bat", "Source": "main" },
     { "Name": "btop", "Source": "main" },
     { "Name": "chezmoi", "Source": "main" },
+    { "Name": "everything", "Source": "main" },
     { "Name": "eza", "Source": "main" },
     { "Name": "fastfetch", "Source": "main" },
     { "Name": "fd", "Source": "main" },
