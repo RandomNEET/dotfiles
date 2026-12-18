@@ -12,8 +12,10 @@ $env.config.history.sync_on_enter = true
 
 $env.config.buffer_editor = "nvim"
 
-# WezTerm: prevent OSC 133 scrolling issue
-$env.config.shell_integration.osc133 = false
+# 仅 WezTerm 关闭 OSC 133 避免滚动异常
+if ($env.TERM_PROGRAM? == "WezTerm") {
+  $env.config.shell_integration.osc133 = false
+}
 
 $env.BAT_THEME = "Catppuccin Mocha"
 source catppuccin_mocha.nu
