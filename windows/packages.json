@@ -6,6 +6,10 @@
       "Source": "https://github.com/ScoopInstaller/Extras.git"
     },
     {
+      "Name": "versions",
+      "Source": "https://github.com/ScoopInstaller/Versions.git"
+    },
+    {
       "Name": "nerd-fonts",
       "Source": "https://github.com/matthewjberger/scoop-nerd-fonts.git"
     }
@@ -34,8 +38,9 @@
 
     { "Name": "glazewm", "Source": "extras" },
     { "Name": "lazygit", "Source": "extras" },
-    { "Name": "wezterm", "Source": "extras" },
     { "Name": "yasb", "Source": "extras" },
+
+    { "Name": "wezterm-nightly", "Source": "versions" },
 
     { "Name": "JetBrainsMono-NF-Mono", "Source": "nerd-fonts" }
   ]
