@@ -2,11 +2,15 @@ general:
   # Commands to run when the WM has started. This is useful for running a
   # script or launching another application.
   # Example: The below command launches yasb.
-  startup_commands: ["shell-exec yasb"]
+  startup_commands:
+    - "shell-exec yasb"
+    - 'shell-exec --hide-window kanata --cfg "%USERPROFILE%/.config/kanata/kanata.kbd"'
 
   # Commands to run just before the WM is shutdown.
   # Example: The below command kills yasb.
-  shutdown_commands: ["shell-exec taskkill /IM yasb.exe /F"]
+  shutdown_commands:
+    - "shell-exec taskkill /IM yasb.exe /F"
+    - "shell-exec taskkill /IM kanata*.exe /F"
 
   # Commands to run after the WM config is reloaded.
   config_reload_commands: []

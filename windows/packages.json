@@ -38,6 +38,7 @@
     { "Name": "zoxide", "Source": "main" },
 
     { "Name": "glazewm", "Source": "extras" },
+    { "Name": "kanata", "Source": "extras" },
     { "Name": "lazygit", "Source": "extras" },
     { "Name": "yasb", "Source": "extras" },
 

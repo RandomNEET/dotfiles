@@ -1,0 +1,18 @@
+;; 短按 CapsLock 为 Esc 长按为 LCtrl 左右 Shift 同按为 CapsLock
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  caps lsft rsft
+)
+
+(defalias
+  escctrl (tap-hold-press 200 200 esc lctl)
+  ls (fork lsft (unshift caps) (rsft))
+  rs (fork rsft (unshift caps) (lsft))
+)
+
+(deflayer base
+  @escctrl @ls @rs
+)
