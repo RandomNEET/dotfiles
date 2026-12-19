@@ -5,8 +5,10 @@
 
 /* Root Variables */
 :root {
-  --yasb-bar-bg: rgba(30, 30, 46, 0.85);
+  --yasb-bar-bg: rgba(30, 30, 46, 0.96);
   --yasb-surface-alt: #313244;
+  --yasb-capsule-bg: #313244;
+
   --yasb-bar-border: #45475a;
   --yasb-popup-bg: rgba(30, 30, 46, 0.85);
   --yasb-dialog-bg: #1e1e2e;
@@ -48,7 +50,33 @@
 /* Bar */
 .yasb-bar {
   background-color: var(--yasb-bar-bg);
-  padding: 0px 12px;
+  border-radius: 10px;
+  border: none;
+  padding: 0px 8px;
+}
+
+/* Noctalia groups share a single surface per row. */
+.yasb-bar .capsule-group {
+  margin: 0;
+  padding: 0;
+}
+.capsule-group:hover {
+  background-color: transparent;
+}
+.capsule-group .container {
+  background-color: var(--yasb-capsule-bg);
+  border: none;
+  border-radius: 8px;
+  margin: 5px 4px;
+  padding: 0px 4px;
+}
+.capsule-group .widget {
+  margin: 0;
+  padding: 0px 6px;
+  border-radius: 6px;
+}
+.capsule-group .widget:hover {
+  background-color: var(--yasb-white-alpha-08);
 }
 
 /* Tooltip */
@@ -181,6 +209,13 @@
 }
 
 /* Clock */
+.clock-widget {
+  padding: 0px 10px;
+  border-radius: 8px;
+}
+.clock-widget:hover {
+  background-color: var(--yasb-white-alpha-08);
+}
 .clock-widget .icon.alarm {
   color: var(--yasb-accent);
   padding-left: 4px;
@@ -293,6 +328,7 @@
   background-color: var(--yasb-white-alpha-20);
 }
 .clock-popup .button.day {
+  min-width: 48px;
   background-color: var(--yasb-white-alpha-10);
   max-height: 20px;
   min-height: 20px;
@@ -371,95 +407,6 @@
   background-color: var(--yasb-white-alpha-10);
 }
 
-/* Power Menu */
-.power-menu-widget:hover {
-  background-color: var(--yasb-white-alpha-08);
-}
-.power-menu-compact {
-  min-width: 260px;
-  background-color: var(--yasb-popup-bg);
-}
-.power-menu-compact .profile-info {
-  padding: 24px 0 24px 0;
-}
-.power-menu-compact .profile-info .profile-username {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--yasb-fg);
-  font-family: var(--system-font);
-  margin-top: 4px;
-}
-.power-menu-compact .profile-info .profile-account-type {
-  font-size: 12px;
-  color: var(--yasb-accent-fg);
-  font-weight: 600;
-  margin-top: 8px;
-  font-family: var(--system-font);
-  background-color: var(--yasb-accent);
-  padding: 2px 6px 3px 6px;
-  border-radius: 4px;
-}
-.power-menu-compact .profile-info .profile-email {
-  font-size: 12px;
-  color: var(--yasb-fg-muted);
-  margin-top: 2px;
-  font-family: var(--system-font);
-}
-.power-menu-compact .manage-accounts {
-  font-size: 12px;
-  background-color: var(--yasb-white-alpha-08);
-  font-family: var(--system-font);
-  font-weight: 600;
-  padding: 3px 12px 4px 12px;
-  color: var(--yasb-fg);
-  margin-top: 16px;
-  border-radius: 4px;
-  border: 1px solid var(--yasb-white-alpha-10);
-}
-.power-menu-compact .manage-accounts:hover {
-  background-color: var(--yasb-white-alpha-15);
-}
-.power-menu-compact .buttons {
-  margin: 0 12px 12px 12px;
-  border-radius: 8px;
-  background-color: rgba(17, 17, 27, 0.2);
-  border: 1px solid var(--yasb-white-alpha-10);
-}
-.power-menu-compact .button {
-  padding: 8px 16px;
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-}
-.power-menu-compact .button.hover {
-  background-color: var(--yasb-white-alpha-03);
-}
-.power-menu-compact .button.lock.hover {
-  border-top-right-radius: 8px;
-  border-top-left-radius: 8px;
-}
-.power-menu-compact .button.shutdown.hover {
-  border-bottom-right-radius: 8px;
-  border-bottom-left-radius: 8px;
-}
-.power-menu-compact .button .icon {
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--yasb-fg-muted);
-  padding-right: 10px;
-  min-width: 20px;
-}
-.power-menu-compact .button .label {
-  font-size: 13px;
-  font-weight: 500;
-  font-family: var(--system-font);
-  color: var(--yasb-fg-muted);
-}
-.power-menu-compact .icon.hover,
-.power-menu-compact .label.hover {
-  color: var(--yasb-fg);
-}
-
 /* Volume */
 .volume-widget:hover {
   background-color: var(--yasb-white-alpha-08);
@@ -523,11 +470,11 @@
   color: var(--yasb-fg);
   border: none;
   margin: 0 2px;
-  padding: 2px 8px;
+  padding: 1px 8px 3px;
   outline: none;
   font-family: var(--system-font);
   font-weight: 600;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 .glazewm-workspaces .ws-btn.active_populated {
   color: var(--yasb-accent-fg);
@@ -535,6 +482,55 @@
 }
 .glazewm-workspaces .ws-btn.populated {
   background-color: var(--yasb-surface-alt);
+}
+
+/* Taskbar */
+.taskbar-widget {
+  padding: 0px 2px;
+}
+.taskbar-widget .app-container {
+  margin: 0 2px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.taskbar-widget .app-container.foreground {
+  background-color: var(--yasb-capsule-bg);
+  border: 1px solid transparent;
+}
+.taskbar-widget .app-container:hover {
+  background-color: var(--yasb-white-alpha-10);
+}
+.taskbar-widget .app-container .app-count {
+  color: var(--yasb-fg-muted);
+  font-size: 11px;
+  padding-left: 3px;
+}
+
+/* Notifications / Battery / Bluetooth */
+.notifications-widget:hover {
+  background-color: var(--yasb-white-alpha-08);
+}
+.battery-widget .icon {
+  padding-right: 4px;
+}
+.battery-widget .icon.status-charging,
+.battery-widget .label.status-charging {
+  color: #a6e3a1;
+}
+.battery-widget .icon.status-low,
+.battery-widget .label.status-low {
+  color: #fab387;
+}
+.battery-widget .icon.status-critical,
+.battery-widget .label.status-critical {
+  color: #f38ba8;
+}
+.capsule-group .bluetooth-widget .icon.bt-off {
+  color: #6c7086;
+}
+.bluetooth-widget .icon.bt-connected {
+  color: #89b4fa;
 }
 /* CPU */
 .cpu-widget:hover {
@@ -685,11 +681,6 @@
   font-family: var(--system-font);
   padding: 0 4px 12px 4px;
 }
-/* Active Windows Title */
-.active-window-widget .icon {
-  padding-right: 4px;
-  padding-bottom: 0;
-}
 /* System Tray */
 .systray {
   padding-right: 2px;
@@ -810,7 +801,7 @@
   margin-top: 10px;
 }
 .media-menu .btn {
-  font-family: var(--icons-font);
+  font-family: "Segoe Fluent Icons";
   font-size: 14px;
   font-weight: 400;
   margin: 10px 2px 0px 2px;
@@ -899,3 +890,311 @@
 .media-menu .app-volume-container .unmute-button {
   color: #a6adc8;
 }
+
+/* Audio Visualizer */
+.audio-visualizer-widget,
+.audio-visualizer-widget .widget-container {
+  padding: 0 4px;
+  margin: 0;
+}
+.audio-visualizer-widget .audio-visualizer-canvas {
+  -qproperty-fillbrush: linear-gradient(to top, #74c7ec, #89b4fa 55%, #cba6f7);
+}
+
+/* WiFi Menu */
+.wifi-menu {
+  background-color: var(--yasb-popup-bg);
+  min-width: 380px;
+  min-height: 340px;
+  max-height: 400px;
+}
+.wifi-menu .progress-bar {
+  max-height: 2px;
+  color: var(--yasb-accent);
+}
+.wifi-menu .header {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  background-color: rgba(24, 24, 37, 0.7);
+  color: var(--yasb-fg);
+  border-bottom: 1px solid var(--yasb-white-alpha-08);
+}
+.wifi-menu .wifi-list {
+  background-color: transparent;
+}
+.wifi-menu .wifi-item {
+  min-height: 40px;
+  padding: 4px 12px;
+  margin: 2px 6px;
+  border-radius: 6px;
+}
+.wifi-menu .wifi-item:hover {
+  background-color: var(--yasb-white-alpha-06);
+}
+.wifi-menu .wifi-item[active="true"] {
+  background-color: var(--yasb-white-alpha-10);
+}
+.wifi-menu .wifi-item .icon {
+  font-family: "Segoe Fluent Icons";
+  font-size: 20px;
+  margin-right: 10px;
+  color: var(--yasb-accent);
+}
+.wifi-menu .wifi-item .connect {
+  background-color: var(--yasb-accent);
+  color: var(--yasb-accent-fg);
+  padding: 4px 16px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+}
+.wifi-menu .wifi-item .connect:hover {
+  background-color: var(--yasb-accent-hover);
+}
+.wifi-menu .footer {
+  padding: 8px 12px;
+  color: var(--yasb-fg-muted);
+  background-color: rgba(24, 24, 37, 0.7);
+  border-top: 1px solid var(--yasb-white-alpha-08);
+}
+.wifi-menu .footer .settings-button,
+.wifi-menu .footer .refresh-icon {
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: var(--yasb-fg);
+}
+.wifi-menu .footer .refresh-icon {
+  font-family: "Segoe Fluent Icons";
+}
+.wifi-menu .footer .settings-button:hover,
+.wifi-menu .footer .refresh-icon:hover {
+  background-color: var(--yasb-white-alpha-10);
+}
+
+/* Bluetooth Menu */
+.bluetooth-menu {
+  background-color: var(--yasb-popup-bg);
+  min-width: 380px;
+  min-height: 340px;
+  max-height: 440px;
+}
+.bluetooth-menu .header {
+  padding: 12px;
+  background-color: rgba(24, 24, 37, 0.7);
+  border-bottom: 1px solid var(--yasb-white-alpha-08);
+}
+.bluetooth-menu .header .title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yasb-fg);
+}
+.bluetooth-menu .header .power-button {
+  background-color: var(--yasb-white-alpha-10);
+  border: none;
+  border-radius: 6px;
+  color: var(--yasb-fg);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+.bluetooth-menu .header .power-button:checked {
+  background-color: var(--yasb-accent);
+  color: var(--yasb-accent-fg);
+}
+.bluetooth-menu .section-title {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px 4px;
+  color: var(--yasb-fg-muted);
+}
+.bluetooth-menu .bluetooth-item {
+  min-height: 40px;
+  padding: 6px 12px;
+  margin: 2px 6px;
+  border-radius: 6px;
+}
+.bluetooth-menu .bluetooth-item:hover {
+  background-color: var(--yasb-white-alpha-06);
+}
+.bluetooth-menu .bluetooth-item.active {
+  background-color: var(--yasb-white-alpha-10);
+}
+.bluetooth-menu .bluetooth-item .connect {
+  background-color: var(--yasb-accent);
+  color: var(--yasb-accent-fg);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: 600;
+}
+.bluetooth-menu .bluetooth-item .connect:hover {
+  background-color: var(--yasb-accent-hover);
+}
+.bluetooth-menu .footer {
+  padding: 8px 12px;
+  background-color: rgba(24, 24, 37, 0.7);
+  border-top: 1px solid var(--yasb-white-alpha-08);
+}
+.bluetooth-menu .footer .settings-button,
+.bluetooth-menu .footer .scan-icon {
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: var(--yasb-fg);
+}
+.bluetooth-menu .footer .scan-icon {
+  font-family: "Segoe Fluent Icons";
+}
+.bluetooth-menu .footer .settings-button:hover,
+.bluetooth-menu .footer .scan-icon:hover {
+  background-color: var(--yasb-white-alpha-10);
+}
+
+/* Brightness Menu */
+.brightness-menu {
+  background-color: var(--yasb-popup-bg);
+  min-width: 300px;
+}
+.brightness-menu .monitor-row {
+  margin: 12px;
+}
+.brightness-menu .monitor-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yasb-fg);
+}
+.brightness-menu .monitor-subtitle {
+  font-size: 11px;
+  color: var(--yasb-fg-muted);
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+.brightness-menu .slider-rows {
+  background-color: var(--yasb-white-alpha-05);
+  border-radius: 8px;
+  padding: 12px;
+}
+.brightness-menu .slider-icon {
+  font-family: "Segoe Fluent Icons";
+}
+.brightness-menu .slider-row {
+  margin: 4px 0;
+  padding: 6px 0;
+}
+
+/* Bar typography and accents */
+.yasb-bar .label, .glazewm-workspaces .ws-btn {
+  font-family: "Segoe UI Variable Text", "Microsoft YaHei UI";
+  font-size: 13px;
+  font-weight: 500;
+  color: #cdd6f4;
+}
+.clock-widget .label {
+  font-weight: 600;
+  color: #cdd6f4;
+}
+.capsule-group .widget .icon { color: #89b4fa; }
+.capsule-group .memory-widget .icon { color: #cba6f7; }
+.capsule-group .brightness-widget .icon { color: #f9e2af; }
+.capsule-group .battery-widget .icon { color: #a6e3a1; }
+.capsule-group .battery-widget .icon.status-low { color: #fab387; }
+.capsule-group .battery-widget .icon.status-critical { color: #f38ba8; }
+.capsule-group .language-widget .icon { color: #b4befe; }
+.glazewm-workspaces .ws-btn.active_populated,
+.glazewm-workspaces .ws-btn.active_empty {
+  background-color: #89b4fa;
+  color: #11111b;
+}
+/* Balance visible glyph sizes in the bar without resizing popup icons. */
+.capsule-group .widget .icon { font-size: 17px; }
+.capsule-group .bluetooth-widget .icon { font-size: 12px; }
+.capsule-group .memory-widget .icon { font-size: 18px; }
+.capsule-group .battery-widget .icon { font-size: 16px; }
+.capsule-group .language-widget .icon {
+  font-size: 18px;
+  padding-top: 2px;
+}
+.systray .unpinned-visibility-btn { font-size: 15px; }
+
+/* Optical alignment of Segoe UI text and Nerd Font glyphs at 36px bar height. */
+.capsule-group .widget .label,
+.clock-widget .label {
+  padding-bottom: 2px;
+}
+.capsule-group .wifi-widget .icon,
+.capsule-group .bluetooth-widget .icon,
+.capsule-group .volume-widget .icon,
+.capsule-group .brightness-widget .icon {
+  padding-top: 1px;
+}
+
+/* Keep two-line rows and expanded controls clear of the footer. */
+.wifi-menu .wifi-item .details-container,
+.bluetooth-menu .bluetooth-item .details-container {
+  min-height: 40px;
+}
+.wifi-menu .status, .wifi-menu .strength, .bluetooth-menu .status {
+  min-height: 17px;
+  font-size: 11px;
+  color: #bac2de;
+}
+.wifi-menu .wifi-item[active="true"],
+.bluetooth-menu .bluetooth-item.active {
+  min-height: 78px;
+}
+.wifi-menu .wifi-item .password {
+  min-height: 28px;
+  border: 1px solid #585b70;
+  border-radius: 6px;
+  background-color: #181825;
+  padding: 0 8px;
+  margin-right: 8px;
+  color: #cdd6f4;
+}
+.wifi-menu .wifi-item .password:focus { border-color: #89b4fa; }
+.wifi-menu .wifi-item .connect,
+.bluetooth-menu .bluetooth-item .connect {
+  min-height: 22px;
+}
+.wifi-menu .controls-container, .bluetooth-menu .controls-container {
+  min-height: 30px;
+  padding-top: 6px;
+}
+.bluetooth-menu .bluetooth-list { background-color: var(--yasb-popup-bg); }
+.bluetooth-menu .bluetooth-item .battery-icon {
+  font-family: "Segoe Fluent Icons";
+  font-size: 16px;
+  margin-left: 6px;
+}
+.bluetooth-menu .bluetooth-item .icon {
+  font-family: "Segoe Fluent Icons", "JetBrainsMono NFM";
+  font-size: 18px;
+  min-width: 24px;
+  margin-right: 10px;
+  color: #89b4fa;
+}
+
+.language-menu {
+  min-width: 300px;
+  background-color: var(--yasb-popup-bg);
+}
+.language-menu .header { padding: 12px; font-size: 14px; font-weight: 600; }
+.language-menu .language-item {
+  padding: 8px 12px;
+  margin: 2px 6px;
+  border-radius: 6px;
+}
+.language-menu .language-item.active { background-color: #313244; }
+.language-menu .language-item:hover, .language-menu .footer:hover { background-color: #45475a; }
+.language-menu .language-item .icon {
+  font-family: var(--icons-font);
+  font-size: 18px;
+  color: #89b4fa;
+  margin-right: 12px;
+}
+.language-menu .language-item .layout { color: #bac2de; font-size: 11px; }
+.language-menu .footer { padding: 12px; color: #89b4fa; }
