@@ -7,7 +7,13 @@ alias ..... = cd ../../../..
 # Editors and file tools
 alias vi = ^nvim
 alias vim = ^nvim
-alias eza = ^eza --icons auto --color auto --git --group-directories-first --header
+alias G = ^rg
+alias eza = ^eza --icons auto --color auto --git --group-directories-first --time-style=long-iso --header --hyperlink=auto
+alias l = eza
+alias ll = eza -l
+alias la = eza -a
+alias lla = eza -la
+alias lt = eza --tree
 alias fd = ^fd --hidden
 alias fda = ^fd --no-ignore --absolute-path
 

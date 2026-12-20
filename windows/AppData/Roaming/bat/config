@@ -1,0 +1,5 @@
+--theme="Catppuccin Mocha"
+--style="numbers,changes"
+--italic-text=always
+--wrap=never
+--pager="less -RFKX"
