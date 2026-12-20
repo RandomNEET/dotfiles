@@ -17,6 +17,13 @@ alias lt = eza --tree
 alias fd = ^fd --hidden
 alias fda = ^fd --no-ignore --absolute-path
 
+# Zellij
+alias za = ^zellij attach
+alias zl = ^zellij list-sessions
+alias zs = ^zellij --session
+alias zkss = ^zellij kill-session
+alias zksv = ^zellij kill-all-sessions --yes
+
 # Git
 alias g = ^git
 alias ga = ^git add
