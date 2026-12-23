@@ -32,7 +32,6 @@
     { "Name": "jq", "Source": "main" },
     { "Name": "less", "Source": "main" },
     { "Name": "neovim", "Source": "main" },
-    { "Name": "nodejs", "Source": "main" },
     { "Name": "nu", "Source": "main" },
     { "Name": "poppler", "Source": "main" },
     { "Name": "resvg", "Source": "main" },
