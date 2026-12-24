@@ -1,29 +1,33 @@
+# 启动与编辑器
 $env.config.show_banner = false
+$env.config.buffer_editor = "nvim"
+
+# Vi 模式与光标
 $env.config.edit_mode = "vi"
 $env.config.cursor_shape.vi_insert = "line"
 $env.config.cursor_shape.vi_normal = "block"
 $env.PROMPT_INDICATOR_VI_INSERT = ""
 $env.PROMPT_INDICATOR_VI_NORMAL = "❮ "
 
+# 命令补全
 $env.config.completions.algorithm = "fuzzy"
 $env.config.completions.case_sensitive = false
 $env.config.completions.quick = true
 $env.config.completions.partial = true
 $env.config.completions.use_ls_colors = true
 
+# 命令历史
 $env.config.history.file_format = "sqlite"
 $env.config.history.max_size = 100_000
 $env.config.history.sync_on_enter = true
 $env.config.history.isolation = false
 
-$env.config.buffer_editor = "nvim"
-
-# Disable OSC 133 in WezTerm to avoid scroll glitch
+# 禁用 OSC 133 避免 WezTerm 滚动异常
 if ($env.TERM_PROGRAM? == "WezTerm") {
   $env.config.shell_integration.osc133 = false
 }
 
-# Vi mode and autosuggestion keybindings
+# Vi 模式快捷键
 $env.config.keybindings ++= [
   {
     name: vi_normal_fzf_history
@@ -86,5 +90,13 @@ $env.config.keybindings ++= [
   }
 ]
 
+# Shell 集成
+use generated/mise.nu
+use generated/starship.nu
+use generated/zoxide.nu [z zi]
+source generated/fzf.nu
+
+# 主题与自定义命令
 source catppuccin_mocha.nu
+source functions.nu
 source aliases.nu

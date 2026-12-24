@@ -31,6 +31,7 @@
     { "Name": "imagemagick", "Source": "main" },
     { "Name": "jq", "Source": "main" },
     { "Name": "less", "Source": "main" },
+    { "Name": "mise", "Source": "main" },
     { "Name": "neovim", "Source": "main" },
     { "Name": "nu", "Source": "main" },
     { "Name": "poppler", "Source": "main" },

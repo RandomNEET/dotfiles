@@ -1,10 +1,10 @@
-# Navigation (Nushell does not expand zsh global aliases inside arguments)
+# 目录导航
 alias .. = cd ..
 alias ... = cd ../..
 alias .... = cd ../../..
 alias ..... = cd ../../../..
 
-# Editors and file tools
+# 编辑器与文件工具
 alias vi = ^nvim
 alias vim = ^nvim
 alias G = ^rg
@@ -165,7 +165,7 @@ alias gwtmv = ^git worktree move
 alias gwtrm = ^git worktree remove
 alias lg = ^lazygit
 
-# Git shortcuts requiring pipelines, command substitution, or environment changes
+# Git 自定义命令
 def --wrapped gdct [...args: string] {
     let revision = (^git rev-list --tags --max-count=1 | complete)
     if $revision.exit_code != 0 {
