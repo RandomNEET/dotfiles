@@ -21,8 +21,10 @@ alias fda = ^fd --no-ignore --absolute-path
 alias za = ^zellij attach
 alias zl = ^zellij list-sessions
 alias zs = ^zellij --session
-alias zkss = ^zellij kill-session
-alias zksv = ^zellij kill-all-sessions --yes
+alias zks = ^zellij kill-session
+alias zkas = ^zellij kill-all-sessions --yes
+alias zds = ^zellij delete-sessions
+alias zdas = ^zellij delete-all-sessions --yes
 
 # Git
 alias g = ^git
